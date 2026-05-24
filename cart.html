@@ -51,9 +51,51 @@
 
   </div>
 
+  <div class="glass-cart p-4 mt-4">
+
+    <h3 class="mb-3 text-white">Checkout</h3>
+
+    <form id="checkoutForm">
+
+      <div class="mb-3">
+        <label class="form-label text-white">Full Name</label>
+        <input type="text" class="form-control" id="customerName" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-white">Phone Number</label>
+        <input type="tel" class="form-control" id="customerPhone" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-white">Delivery Address</label>
+        <textarea class="form-control" id="customerAddress" rows="3" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-white">Payment Method</label>
+
+        <select class="form-select" id="paymentMethod" required>
+          <option value="">Choose Payment Method</option>
+          <option>Cash on Delivery</option>
+          <option>Orange Money</option>
+          <option>MyZaka</option>
+          <option>Bank Card</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">
+        Complete Checkout
+      </button>
+
+    </form>
+
+  </div>
+
 </div>
 
 <script>
+
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 let cartItemsContainer = document.getElementById("cartItems");
@@ -65,7 +107,9 @@ function saveCart(){
 }
 
 function changeQuantity(id, amount){
+
   let item = cart.find(p => p.id === id);
+
   if(!item) return;
 
   item.quantity += amount;
@@ -79,7 +123,9 @@ function changeQuantity(id, amount){
 }
 
 function removeItem(id){
+
   cart = cart.filter(p => p.id !== id);
+
   saveCart();
   renderCart();
 }
@@ -89,13 +135,16 @@ function renderCart(){
   cartItemsContainer.innerHTML = "";
 
   if(cart.length === 0){
+
     cartItemsContainer.innerHTML = `
       <div class="text-center text-muted py-3">
         Your cart is empty 🛍️
       </div>
     `;
+
     totalElement.innerText = 0;
     quantityElement.innerText = 0;
+
     return;
   }
 
@@ -115,18 +164,23 @@ function renderCart(){
 
           <div class="d-flex align-items-center gap-2 mt-1">
             <button class="btn btn-sm btn-dark" onclick="changeQuantity(${item.id}, -1)">-</button>
+
             <span>${item.quantity}</span>
+
             <button class="btn btn-sm btn-dark" onclick="changeQuantity(${item.id}, 1)">+</button>
           </div>
         </div>
 
         <div class="text-end">
+
           <div class="fw-bold">
             P${item.price * item.quantity}
           </div>
+
           <button class="btn btn-sm btn-danger mt-1" onclick="removeItem(${item.id})">
             Remove
           </button>
+
         </div>
 
       </div>
@@ -138,6 +192,47 @@ function renderCart(){
 }
 
 renderCart();
+
+
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  let order = {
+
+    customer: document.getElementById("customerName").value,
+
+    phone: document.getElementById("customerPhone").value,
+
+    address: document.getElementById("customerAddress").value,
+
+    payment: document.getElementById("paymentMethod").value,
+
+    items: cart,
+
+    total: totalElement.innerText
+  };
+
+  localStorage.setItem("latestOrder", JSON.stringify(order));
+
+  cart = [];
+
+  saveCart();
+
+  renderCart();
+
+  alert("Order placed successfully 🎉");
+
+  document.getElementById("checkoutForm").reset();
+
+});
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
