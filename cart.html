@@ -4,238 +4,260 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cart - Freestyles Express</title>
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="page-background">
-
-<header class="page-header">
+  <header class="page-header">
     <h1>Your Cart 🛒</h1>
-
+    
     <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="products.html">Products</a>
-        <a href="login.html">Login</a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="products.html">Products</a>
+      <a href="login.html">Login</a>
     </nav>
 
     <nav>
-        <div class="nav-links">
-            <a href="login.html">Sign In</a>
-            <a href="products.html">Orders</a>
-            <a href="cart.html">Cart 🛒</a>
-        </div>
+      <div class="nav-links">
+        <a href="login.html">Sign In</a>
+        <a href="products.html">Orders</a>
+        <a href="cart.html">Cart 🛒</a>
+      </div>
     </nav>
-</header>
 
-<div class="container py-4">
+  </header>
 
-  <h1 class="text-center mb-3 text-white">Your Cart 🛒</h1>
+  <div class="container py-4">
 
-  <div class="glass-cart p-3">
+    <h1 class="text-center mb-3 text-white">
+      Your Cart 🛒
+    </h1>
 
-    <div id="cartItems"></div>
+    <div class="glass-cart p-3">
+      <div id="cartItems"></div>
 
-    <hr>
+      <hr>
 
-    <div class="d-flex justify-content-between align-items-center">
-      <h4 class="mb-0">Total: P<span id="total">0</span></h4>
+      <div class="d-flex justify-content-between align-items-center">
 
-      <span class="badge bg-dark fs-6">
-        Items: <span class="quantity">0</span>
-      </span>
+        <h4 class="mb-0">
+          Total: P<span id="total">0</span>
+        </h4>
+
+        <span class="badge bg-dark fs-6">
+          Items: <span class="quantity">0</span>
+        </span>
+      </div>
     </div>
 
-  </div>
+    <div class="glass-cart p-4 mt-4">
 
-  <div class="glass-cart p-4 mt-4">
+      <h3 class="mb-3 text-white">
+        Checkout
+      </h3>
 
-    <h3 class="mb-3 text-white">Checkout</h3>
+      <form id="checkoutForm">
 
-    <form id="checkoutForm">
+        <div class="mb-3">
 
-      <div class="mb-3">
-        <label class="form-label text-white">Full Name</label>
-        <input type="text" class="form-control" id="customerName" required>
-      </div>
+          <label class="form-label text-white">
+            Full Name
+          </label>
 
-      <div class="mb-3">
-        <label class="form-label text-white">Phone Number</label>
-        <input type="tel" class="form-control" id="customerPhone" required>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label text-white">Delivery Address</label>
-        <textarea class="form-control" id="customerAddress" rows="3" required></textarea>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label text-white">Payment Method</label>
-
-        <select class="form-select" id="paymentMethod" required>
-          <option value="">Choose Payment Method</option>
-          <option>Cash on Delivery</option>
-          <option>Orange Money</option>
-          <option>MyZaka</option>
-          <option>Bank Card</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn btn-success w-100">
-        Complete Checkout
-      </button>
-
-    </form>
-
-  </div>
-
-</div>
-
-<script>
-
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-let cartItemsContainer = document.getElementById("cartItems");
-let totalElement = document.getElementById("total");
-let quantityElement = document.querySelector(".quantity");
-
-function saveCart(){
-  localStorage.setItem("cart", JSON.stringify(cart));
-}
-
-function changeQuantity(id, amount){
-
-  let item = cart.find(p => p.id === id);
-
-  if(!item) return;
-
-  item.quantity += amount;
-
-  if(item.quantity <= 0){
-    cart = cart.filter(p => p.id !== id);
-  }
-
-  saveCart();
-  renderCart();
-}
-
-function removeItem(id){
-
-  cart = cart.filter(p => p.id !== id);
-
-  saveCart();
-  renderCart();
-}
-
-function renderCart(){
-
-  cartItemsContainer.innerHTML = "";
-
-  if(cart.length === 0){
-
-    cartItemsContainer.innerHTML = `
-      <div class="text-center text-muted py-3">
-        Your cart is empty 🛍️
-      </div>
-    `;
-
-    totalElement.innerText = 0;
-    quantityElement.innerText = 0;
-
-    return;
-  }
-
-  let total = 0;
-  let totalQty = 0;
-
-  cart.forEach(item => {
-
-    total += item.price * item.quantity;
-    totalQty += item.quantity;
-
-    cartItemsContainer.innerHTML += `
-      <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-
-        <div>
-          <strong>${item.name}</strong><br>
-
-          <div class="d-flex align-items-center gap-2 mt-1">
-            <button class="btn btn-sm btn-dark" onclick="changeQuantity(${item.id}, -1)">-</button>
-
-            <span>${item.quantity}</span>
-
-            <button class="btn btn-sm btn-dark" onclick="changeQuantity(${item.id}, 1)">+</button>
-          </div>
+          <input
+            type="text"
+            class="form-control"
+            id="customerName"
+            required>
         </div>
 
-        <div class="text-end">
+        <div class="mb-3">
 
-          <div class="fw-bold">
-            P${item.price * item.quantity}
-          </div>
+          <label class="form-label text-white">
+            Phone Number
+          </label>
 
-          <button class="btn btn-sm btn-danger mt-1" onclick="removeItem(${item.id})">
-            Remove
-          </button>
-
+          <input
+            type="tel"
+            class="form-control"
+            id="customerPhone"
+            required>
         </div>
 
-      </div>
-    `;
-  });
+        <div class="mb-3">
 
-  totalElement.innerText = total;
-  quantityElement.innerText = totalQty;
-}
+          <label class="form-label text-white">
+            Delivery Address
+          </label>
 
-renderCart();
+          <textarea
+            class="form-control"
+            id="customerAddress"
+            rows="3"
+            required></textarea>
+        </div>
 
+        <div class="mb-3">
 
+          <label class="form-label text-white">
+            Payment Method
+          </label>
 
-document.getElementById("checkoutForm").addEventListener("submit", function(e){
+          <select
+            class="form-select"
+            id="paymentMethod"
+            required>
 
-  e.preventDefault();
+            <option value="">Choose Payment Method</option>
+            <option>Cash on Delivery</option>
+            <option>Orange Money</option>
+            <option>MyZaka</option>
+            <option>Bank Card</option>
 
-  if(cart.length === 0){
-    alert("Your cart is empty!");
-    return;
-  }
+          </select>
+        </div>
 
-  let order = {
+        <button
+          type="submit"
+          class="btn btn-success w-100">
 
-    customer: document.getElementById("customerName").value,
+          Complete Checkout
 
-    phone: document.getElementById("customerPhone").value,
+        </button>
+      </form>
+    </div>
+  </div>
 
-    address: document.getElementById("customerAddress").value,
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    payment: document.getElementById("paymentMethod").value,
+    let cartItemsContainer = document.getElementById("cartItems");
+    let totalElement = document.getElementById("total");
+    let quantityElement = document.querySelector(".quantity");
 
-    items: cart,
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+    function changeQuantity(id, amount) {
 
-    total: totalElement.innerText
-  };
+      let item = cart.find(p => p.id === id);
 
-  localStorage.setItem("latestOrder", JSON.stringify(order));
+      if (!item) return;
+      item.quantity += amount;
+      if (item.quantity <= 0) {
 
-  cart = [];
+        cart = cart.filter(p => p.id !== id);
+      }
+      saveCart();
+      renderCart();
 
-  saveCart();
+    }
 
-  renderCart();
+    function removeItem(id) {
+      cart = cart.filter(p => p.id !== id);
+      saveCart();
+      renderCart();
+    }
 
-  alert("Order placed successfully 🎉");
+    function renderCart() {
+      cartItemsContainer.innerHTML = "";
 
-  document.getElementById("checkoutForm").reset();
+      if (cart.length === 0) {
 
-});
+        cartItemsContainer.innerHTML = `
+          <div class="text-center text-muted py-3">
+            Your cart is empty 🛍️
+          </div>
+        `;
+        totalElement.innerText = 0;
+        quantityElement.innerText = 0;
 
-</script>
+        return;
+      }
+      let total = 0;
+      let totalQty = 0;
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      cart.forEach(item => {
 
+        total += item.price * item.quantity;
+        totalQty += item.quantity;
+
+        cartItemsContainer.innerHTML += `
+          <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+
+            <div>
+              <strong>${item.name}</strong><br>
+              <div class="d-flex align-items-center gap-2 mt-1">
+
+                <button
+                  class="btn btn-sm btn-dark"
+                  onclick="changeQuantity(${item.id}, -1)">
+
+                  -
+
+                </button>
+
+                <span>${item.quantity}</span>
+
+                <button
+                  class="btn btn-sm btn-dark"
+                  onclick="changeQuantity(${item.id}, 1)">
+
+                  +
+
+                </button>
+              </div>
+            </div>
+
+            <div class="text-end">
+
+              <div class="fw-bold">
+                P${item.price * item.quantity}
+              </div>
+
+              <button
+                class="btn btn-sm btn-danger mt-1"
+                onclick="removeItem(${item.id})">
+
+                Remove
+
+              </button>
+            </div>
+          </div>
+        `;
+
+      });
+      totalElement.innerText = total;
+      quantityElement.innerText = totalQty;
+    }
+    renderCart();
+    document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      let order = {
+        customer: document.getElementById("customerName").value,
+        phone: document.getElementById("customerPhone").value,
+        address: document.getElementById("customerAddress").value,
+        payment: document.getElementById("paymentMethod").value,
+        items: cart,
+        total: totalElement.innerText
+      };
+      localStorage.setItem("latestOrder", JSON.stringify(order));
+      cart = [];
+      saveCart();
+      renderCart();
+      alert("Order placed successfully 🎉");
+      document.getElementById("checkoutForm").reset();
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 </body>
 </html>
